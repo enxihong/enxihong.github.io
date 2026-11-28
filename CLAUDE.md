@@ -1,6 +1,6 @@
 # enxihong.github.io
 
-Personal site: "What kind of vibe coder are you?" personality test (English, roast tone, 16personalities-inspired look). The old portfolio with 6 browser games is archived in `v1/`. Static site on GitHub Pages. Vanilla HTML/CSS/JS, no build tools, no dependencies.
+Personal site: "What kind of vibe coder are you?" personality test (English, roast tone, 16personalities-inspired look). The old portfolio with 6 browser games is archived in `v1/` (games live in `v1/home.html`). Static site on GitHub Pages. Vanilla HTML/CSS/JS, no build tools, no dependencies.
 
 ## File structure (root: vibe coder test)
 
@@ -28,6 +28,8 @@ v1/js/fishy.js     Fishy game (~200 lines)
 v1/js/breakout.js  Breakout game (~220 lines)
 v1/js/draw.js      Draw tool (~130 lines)
 v1/js/pacman.js    Pac-Man game (~320 lines)
+v1/js/hop.js       Hop: hold to charge, release to jump between isometric pillars (~440 lines)
+v1/audio/hop.mp3   Looping music for Hop
 ```
 
 ### Globals defined in main.js
@@ -56,7 +58,7 @@ These are used by all game files:
 
 ### Local storage keys
 
-`snake-best`, `tetris-best`, `fishy-best`, `breakout-best`, `pacman-best`
+`snake-best`, `tetris-best`, `fishy-best`, `breakout-best`, `pacman-best`, `hop-best`, `hop-muted`
 
 ## Git-Workflow
 

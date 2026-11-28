@@ -24,7 +24,7 @@ let activeGame=null;
 function showOverlay(title,sub){overlayTitle.textContent=title;overlaySub.textContent=sub;shareScoreBtn.classList.add('hidden');overlay.classList.remove('hidden');}
 function hideOverlay(){overlay.classList.add('hidden');shareScoreBtn.classList.add('hidden');}
 
-const _gameNames={snake:'Snake',tetris:'Tetris',fishy:'Fishy',breakout:'Breakout',pacman:'Pac-Man'};
+const _gameNames={snake:'Snake',tetris:'Tetris',fishy:'Fishy',breakout:'Breakout',pacman:'Pac-Man',hop:'Hop'};
 function _scoreHash(game,score){
   const s=`${game}|${score}|eh42`;
   let h=0x811c9dc5;
@@ -74,6 +74,7 @@ $('name-title').addEventListener('click',()=>showScreen('menu'));
 
 document.querySelectorAll('.card').forEach(card=>{
   card.addEventListener('click',()=>{
+    hop.stop();
     activeGame=card.dataset.game;
     levelItem.style.display=activeGame==='tetris'?'flex':'none';
     $('score').closest('.score-item').style.display=activeGame==='draw'?'none':'flex';
@@ -89,11 +90,12 @@ document.querySelectorAll('.card').forEach(card=>{
     if(activeGame==='breakout') breakout.init();
     if(activeGame==='draw')     draw.init();
     if(activeGame==='pacman')   pacman.init();
+    if(activeGame==='hop')      hop.init();
   });
 });
 
 $('back-btn').addEventListener('click',()=>{
-  snake.stop(); tetris.stop(); fishy.stop(); breakout.stop(); draw.stop(); pacman.stop();
+  snake.stop(); tetris.stop(); fishy.stop(); breakout.stop(); draw.stop(); pacman.stop(); hop.stop();
   activeGame=null; showScreen('menu');
 });
 
@@ -104,6 +106,7 @@ window.addEventListener('resize',()=>{
   if(activeGame==='breakout') breakout.resize();
   if(activeGame==='draw')     draw.resize();
   if(activeGame==='pacman')   pacman.resize();
+  if(activeGame==='hop')      hop.resize();
 });
 
 overlay.addEventListener('click', triggerStart);
@@ -116,12 +119,13 @@ function triggerStart(){
   if(activeGame==='fishy')    fishy.start();
   if(activeGame==='breakout') breakout.start();
   if(activeGame==='pacman')   pacman.start();
+  if(activeGame==='hop')      hop.start();
 }
 
 window.addEventListener('load',()=>{
   const p=new URLSearchParams(location.search);
   const game=p.get('game'),score=parseInt(p.get('score')),h=p.get('h');
-  if(!game||!score||!['snake','tetris','fishy','breakout','pacman'].includes(game))return;
+  if(!game||!score||!['snake','tetris','fishy','breakout','pacman','hop'].includes(game))return;
   if(!h||h!==_scoreHash(game,score))return;
   const card=document.querySelector(`.card[data-game="${game}"]`);
   if(card){card.click();showOverlay(`${score} pts in ${_gameNames[game]}!`,'Can you beat me? — tap to play');}

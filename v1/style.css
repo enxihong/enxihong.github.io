@@ -151,7 +151,7 @@
     }
     #overlay.hidden { display: none; }
     #overlay h2 { font-size: 1.25rem; font-weight: 500; }
-    #overlay p { font-size: 0.78rem; color: #888; text-align: center; line-height: 1.6; }
+    #overlay p { font-size: 0.78rem; color: #888; text-align: center; line-height: 1.6; white-space: pre-line; padding: 0 16px; }
     #share-score-btn {
       position: absolute;
       bottom: 16px;
@@ -169,6 +169,14 @@
       -webkit-tap-highlight-color: transparent;
     }
     #share-score-btn:hover { opacity: 0.75; }
+    #hop-mute {
+      position: absolute; top: 10px; right: 10px; z-index: 3;
+      width: 36px; height: 36px; border: none; border-radius: 50%;
+      background: rgba(255,255,255,0.7); font-size: 1rem; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #hop-mute.gone { display: none; }
+    canvas { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
     #share-score-btn.hidden { display: none; }
 
     .controls { display: grid; gap: 6px; }
